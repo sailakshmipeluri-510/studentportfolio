@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --surface-soft: #1f2937;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-soft: #a78bfa;
+      --border: rgba(148, 163, 184, 0.15);
+      --success: #22c55e;
+      --error: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(124, 58, 237, 0.2), transparent 30%),
+                  linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 50px;
+    }
+
+    header {
+      display: grid;
+      gap: 24px;
+      padding: 28px 30px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 28px;
+    }
+
+    header .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      line-height: 1.05;
+    }
+
+    header p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      gap: 10px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .grid {
+      display: grid;
+      gap: 26px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 35px 80px rgba(15, 23, 42, 0.18);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .about-list,
+    .skills-list,
+    .projects-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .project-card,
+    .skill-pill,
+    .info-row {
+      background: rgba(148, 163, 184, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      width: fit-content;
+      color: #f8fafc;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      font-weight: 600;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .info-row strong {
+      color: #c7d2fe;
+      min-width: 100px;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 10px 12px;
+      background: transparent;
+      border: 1px dashed var(--border);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .status {
+      padding: 16px 18px;
+      border-radius: 18px;
+      color: white;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(248, 113, 113, 0.2);
+      color: #fecaca;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 960px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero">
+        <div>
+          <h1 id="profile-name">Student Portfolio</h1>
+          <p id="profile-bio">A polished portfolio site built with Flask, MongoDB, and responsive HTML/CSS.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <a class="button" href="#contact">Contact</a>
+          <a class="button" href="/submissions">View Submissions</a>
+        </div>
+      </div>
+      <div class="info-row">
+        <strong>Email</strong>
+        <span id="profile-email">hello@example.com</span>
+      </div>
+      <div class="info-row">
+        <strong>Phone</strong>
+        <span id="profile-phone">+123 456 7890</span>
+      </div>
+      <div class="info-row">
+        <strong>Location</strong>
+        <span id="profile-location">Remote</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="section-title">About Me</div>
+        <div class="about-list">
+          <p id="profile-description">Loading profile details...</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Skills</div>
+        <div id="skills-list" class="projects-list">Loading skills...</div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="section-title">Projects</div>
+      <div id="projects-list" class="projects-list">Loading projects...</div>
+    </section>
+
+    <section id="contact" class="card">
+      <div class="section-title">Contact & Resume</div>
+      <div class="contact-grid">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="resume-file">Attach Resume (PDF)</label>
+            <input id="resume-file" name="resume" type="file" accept="application/pdf" />
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Send Message</button>
+            <button class="button" type="button" id="upload-resume">Upload Resume</button>
+          </div>
+          <div id="form-status" class="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      Built with Flask, MongoDB, HTML, CSS, and JavaScript.
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:5000' : '';
+    const profileName = document.getElementById('profile-name');
+    const profileBio = document.getElementById('profile-bio');
+    const profileEmail = document.getElementById('profile-email');
+    const profilePhone = document.getElementById('profile-phone');
+    const profileLocation = document.getElementById('profile-location');
+    const skillsList = document.getElementById('skills-list');
+    const projectsList = document.getElementById('projects-list');
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const uploadResumeBtn = document.getElementById('upload-resume');
+    const resumeFileInput = document.getElementById('resume-file');
+
+    async function loadProfile() {
+      try {
+        const response = await fetch(`${API_BASE}/api/profile`);
+        const data = await response.json();
+
+        profileName.textContent = data.name;
+        profileBio.textContent = data.bio;
+        profileEmail.textContent = data.email;
+        profilePhone.textContent = data.phone;
+        profileLocation.textContent = data.location;
+
+        skillsList.innerHTML = data.skills.map(skill => `<span class="skill-pill">${skill}</span>`).join('');
+
+        projectsList.innerHTML = data.projects.map(project => `
+          <div class="project-card">
+            <h3>${project.name}</h3>
+            <p>${project.description}</p>
+            <p class="meta">${project.tech}</p>
+          </div>
+        `).join('');
+      } catch (error) {
+        skillsList.textContent = 'Failed to load profile data.';
+        projectsList.textContent = 'Failed to load project data.';
+        console.error(error);
+      }
+    }
+
+    function showStatus(message, type = 'success') {
+      formStatus.textContent = message;
+      formStatus.className = `status ${type}`;
+    }
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
+        showStatus('Please fill in all required fields.', 'error');
+        return;
+      }
+
+      showStatus('Sending message...', 'success');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          showStatus(data.message || 'Message sent successfully!', 'success');
+          contactForm.reset();
+        } else {
+          showStatus(data.error || 'Failed to send message.', 'error');
+        }
+      } catch (error) {
+        showStatus('Server error. Please try again later.', 'error');
+        console.error(error);
+      }
+    });
+
+    uploadResumeBtn.addEventListener('click', async () => {
+      const file = resumeFileInput.files[0];
+      if (!file) {
+        showStatus('Choose a PDF resume file before uploading.', 'error');
+        return;
+      }
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        showStatus('Only PDF files are accepted.', 'error');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('file', file);
+      showStatus('Uploading resume...', 'success');
+
+      try {
+        const response = await fetch(`${API_BASE}/upload_resume`, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          showStatus(data.message || 'Resume uploaded successfully!', 'success');
+          resumeFileInput.value = '';
+        } else {
+          showStatus(data.error || 'Resume upload failed.', 'error');
+        }
+      } catch (error) {
+        showStatus('Upload failed. Please try again.', 'error');
+        console.error(error);
+      }
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>
